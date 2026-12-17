@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.2](https://github.com/beam-community/ua_parser/compare/v1.10.1...v1.10.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* Embed patterns.yml at compile time so ua_parser works in escripts ([#169](https://github.com/beam-community/ua_parser/issues/169)) ([6e7df51](https://github.com/beam-community/ua_parser/commit/6e7df5170cdf7af63decc2d39a63dc5e7e920da5))
+
 ## [1.10.1](https://github.com/beam-community/ua_parser/compare/v1.10.0...v1.10.1) (2026-10-03)
 
 
