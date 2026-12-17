@@ -7,9 +7,15 @@ defmodule UAParser.Storage do
 
   Application.start(:yamerl)
 
+  # Embed the patterns at compile time so they are available when `priv/` is
+  # not on disk, such as inside an escript.
+  @patterns_path Path.expand("../../priv/patterns.yml", __DIR__)
+  @external_resource @patterns_path
+  @patterns_yaml File.read!(@patterns_path)
+
   @doc """
   Loads the user agent, operating system, and device patterns from the YAML file
-  into persistent_term.
+  embedded at compile time into persistent_term.
 
   Returns `:ok` on success.
   """
@@ -23,10 +29,8 @@ defmodule UAParser.Storage do
   end
 
   defp read_from_yaml do
-    :ua_parser
-    |> :code.priv_dir()
-    |> Kernel.++(~c"/patterns.yml")
-    |> :yamerl_constr.file([])
+    @patterns_yaml
+    |> :yamerl_constr.string([])
     |> Processor.process()
   end
 

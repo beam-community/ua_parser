@@ -19,7 +19,7 @@ defmodule UAParser.Mixfile do
   def application do
     [
       mod: {UAParser.Application, []},
-      extra_aplications: [:logger, :yamerl]
+      extra_applications: [:logger, :yamerl]
     ]
   end
 
